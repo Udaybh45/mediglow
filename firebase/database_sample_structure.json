@@ -1,0 +1,116 @@
+{
+  "users": {
+    "PATIENT_UID": {
+      "name": "Patient Name",
+      "email": "patient@example.com",
+      "role": "patient",
+      "patientId": "MG-PAT123",
+      "deviceId": "mediGlow01",
+      "age": "28",
+      "phone": "+91 9876543210",
+      "bloodGroup": "O+",
+      "medicalNotes": "Take morning dose before breakfast",
+      "notificationsEnabled": true,
+      "createdAt": 1733097600000
+    },
+    "DOCTOR_UID": {
+      "name": "Dr. Sharma",
+      "email": "doctor@example.com",
+      "role": "doctor",
+      "specialization": "General Physician",
+      "notificationsEnabled": true,
+      "createdAt": 1733097600000
+    }
+  },
+  "patientIndex": {
+    "MG-PAT123": {
+      "uid": "PATIENT_UID",
+      "name": "Patient Name",
+      "email": "patient@example.com",
+      "deviceId": "mediGlow01",
+      "age": "28",
+      "phone": "+91 9876543210",
+      "bloodGroup": "O+",
+      "medicalNotes": "Take morning dose before breakfast"
+    }
+  },
+  "doctors": {
+    "DOCTOR_UID": {
+      "uid": "DOCTOR_UID",
+      "name": "Dr. Sharma",
+      "email": "doctor@example.com",
+      "specialization": "General Physician",
+      "clinicHours": "09:00 AM - 05:00 PM",
+      "availableDays": [1, 2, 3, 4, 5]
+    }
+  },
+  "prescriptions": {
+    "MG-PAT123": {
+      "rx_1": {
+        "tabletName": "Thyroxine 50mcg",
+        "dosage": "1 tablet daily before breakfast",
+        "compartment": 1,
+        "doctorName": "Dr. Sharma",
+        "notes": "Continue for 30 days",
+        "prescribedAt": 1733097600000
+      }
+    }
+  },
+  "patientAppointments": {
+    "MG-PAT123": {
+      "appt_1": {
+        "patientId": "MG-PAT123",
+        "patientName": "Patient Name",
+        "doctorUid": "DOCTOR_UID",
+        "doctorName": "Dr. Sharma",
+        "specialization": "General Physician",
+        "dateMillis": 1733356800000,
+        "weekday": 4,
+        "timeSlot": "10:30 AM",
+        "reason": "Monthly medicine review",
+        "status": "confirmed",
+        "createdBy": "patient",
+        "createdAt": 1733097600000
+      }
+    }
+  },
+  "devices": {
+    "mediGlow01": {
+      "ownerUid": "PATIENT_UID",
+      "deviceName": "MediGlow Box 01",
+      "connection": {
+        "online": false,
+        "lastSeen": 0,
+        "ipAddress": ""
+      },
+      "schedule": {
+        "comp1_before": {
+          "medicineName": "Thyroxine 50mcg",
+          "compartment": 1,
+          "enabled": true,
+          "hour": 7,
+          "minute": 30,
+          "reminderType": "before_breakfast",
+          "durationSeconds": 15,
+          "days": [1, 2, 3, 4, 5, 6, 7]
+        }
+      },
+      "commands": {
+        "active": false,
+        "action": "none",
+        "compartment": 1,
+        "reminderType": "before_breakfast",
+        "durationSeconds": 10,
+        "commandId": ""
+      },
+      "status": {
+        "activeCompartment": 0,
+        "activeMedicineName": "",
+        "activeReminderType": "none",
+        "alertActive": false,
+        "lastUpdated": 0
+      },
+      "history": {}
+    }
+  }
+}

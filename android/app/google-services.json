@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "871696802108",
+    "project_id": "mediglow-e4699",
+    "storage_bucket": "mediglow-e4699.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:871696802108:android:eb9eace31d9ff684317e39",
+        "android_client_info": {
+          "package_name": "com.example.mediglow"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDTqeKzP7v8HtDUqregg-BvVQPi0Vx_5tw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

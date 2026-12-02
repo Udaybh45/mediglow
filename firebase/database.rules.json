@@ -1,0 +1,53 @@
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || root.child('users').child(auth.uid).child('role').val() === 'doctor')",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "patientIndex": {
+      "$patientId": {
+        ".read": "auth != null && (!data.exists() || data.child('uid').val() === auth.uid || root.child('users').child(auth.uid).child('role').val() === 'doctor')",
+        ".write": "auth != null && (!data.exists() || data.child('uid').val() === auth.uid || root.child('users').child(auth.uid).child('role').val() === 'doctor')"
+      }
+    },
+    "doctors": {
+      ".read": "auth != null",
+      "$doctorUid": {
+        ".write": "auth != null && auth.uid === $doctorUid"
+      }
+    },
+    "devices": {
+      "$deviceId": {
+        ".read": "auth != null && (!data.exists() || data.child('ownerUid').val() === auth.uid || root.child('users').child(auth.uid).child('role').val() === 'doctor')",
+        ".write": "auth != null && ((!data.exists() && newData.child('ownerUid').val() === auth.uid) || data.child('ownerUid').val() === auth.uid || root.child('users').child(auth.uid).child('role').val() === 'doctor')",
+        "history": {
+          ".indexOn": ["timestamp"]
+        }
+      }
+    },
+    "prescriptions": {
+      "$patientId": {
+        ".read": "auth != null && (root.child('patientIndex').child($patientId).child('uid').val() === auth.uid || root.child('users').child(auth.uid).child('role').val() === 'doctor')",
+        ".write": "auth != null && (root.child('patientIndex').child($patientId).child('uid').val() === auth.uid || root.child('users').child(auth.uid).child('role').val() === 'doctor')",
+        ".indexOn": ["prescribedAt"]
+      }
+    },
+    "patientAppointments": {
+      "$patientId": {
+        ".read": "auth != null && (root.child('patientIndex').child($patientId).child('uid').val() === auth.uid || root.child('users').child(auth.uid).child('role').val() === 'doctor')",
+        ".write": "auth != null && (root.child('patientIndex').child($patientId).child('uid').val() === auth.uid || root.child('users').child(auth.uid).child('role').val() === 'doctor')",
+        ".indexOn": ["dateMillis"]
+      }
+    },
+    "doctorAppointments": {
+      "$doctorUid": {
+        ".read": "auth != null && (auth.uid === $doctorUid || root.child('users').child(auth.uid).child('role').val() === 'doctor')",
+        "$apptId": {
+          ".write": "auth != null && (auth.uid === $doctorUid || newData.child('patientUid').val() === auth.uid || data.child('patientUid').val() === auth.uid || root.child('users').child(auth.uid).child('role').val() === 'doctor')"
+        }
+      }
+    }
+  }
+}
